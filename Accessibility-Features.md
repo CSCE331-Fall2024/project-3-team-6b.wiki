@@ -1,6 +1,6 @@
 # Accessibility Features
 
-## Translations## Translations
+## Translations
 
 This section documents the files and components related to the language translation functionality, including a language selector, Google Translate integration, and custom translation management via a `LanguageProvider`. These features work together to provide multilingual support throughout the application.
 
