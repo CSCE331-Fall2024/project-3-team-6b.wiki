@@ -1,5 +1,3 @@
-# Nutrition Info Page
-
 This page displays detailed nutritional information for menu items, allowing customers to make informed dietary choices. It provides a dedicated dialog interface accessible from the main menu grid, offering a convenient way for users to review each item’s serving size, calories, macronutrients, and allergen warnings.
 
 ---
