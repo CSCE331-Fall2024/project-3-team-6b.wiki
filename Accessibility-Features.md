@@ -108,8 +108,111 @@ Provides a custom context and provider for handling manual translations (not sol
 
 ---
 
-## High Contrast
+## High Contrast and Increase Text Size
 
-## Increase Text Size
+
+## High Contrast and Increase Text Size
+
+### Purpose
+These accessibility features are designed to improve readability and user experience for individuals with visual impairments or reading difficulties.
+
+### Implementation
+- Implemented using CSS classes in the global stylesheet
+- Can be toggled through the Accessibility dropdown in the navigation bar
+- Provides two key accessibility options:
+  1. High Contrast Mode
+  2. Increased Text Size
+
+### High Contrast Mode
+- Activates by adding `high-contrast` class to the `<html>` element
+- Dramatically increases color contrast across the application
+- Typically involves:
+  - Inverting color schemes
+  - Enhancing text-to-background contrast
+  - Simplifying color palettes
+
+**Usage:**
+```typescript
+// Toggle high contrast mode
+document.documentElement.classList.toggle('high-contrast')
+```
+
+### Increased Text Size
+- Activates by adding `text-lg` class to the `<html>` element
+- Globally increases font sizes across the application
+- Improves readability for users with visual challenges
+
+**Usage:**
+```typescript
+// Toggle increased text size
+document.documentElement.classList.toggle('text-lg')
+```
+
+### Accessibility Dropdown
+- Located in the Navbar component
+- Provides user-friendly controls for enabling/disabling accessibility features
+- Allows immediate application of accessibility settings
+- Tracks current selected options for visual feedback
+
+---
+
+## Screen Magnifier
+
+### Purpose
+The Screen Magnifier feature enables users to zoom in on content, making it easier to read and interact with the application for those with visual impairments.
+
+### Key Features
+- Adjustable magnification level
+- Smooth scaling of entire page content
+- Fixed navbar to prevent displacement during magnification
+- Range slider for precise control
+
+### Technical Implementation
+- Utilizes React state management for magnification controls
+- Dynamically applies CSS transforms to content
+- Preserves page layout while scaling
+
+#### Magnification Mechanism
+```typescript
+useEffect(() => {
+  if (magnifierEnabled) {
+    const content = document.querySelector('main');
+    
+    if (content) {
+      content.style.transform = `scale(${magnification})`;
+      content.style.transformOrigin = 'top left';
+      content.style.transition = 'transform 0.3s ease';
+      content.style.marginTop = `${(1 - magnification) * -100}px`;
+    }
+  } else {
+    const content = document.querySelector('main');
+    if (content) {
+      content.style.transform = 'none';
+    }
+  }
+}, [magnifierEnabled, magnification]);
+```
+
+### Magnification Controls
+- Range input slider
+- Minimum magnification: 1.5x
+- Maximum magnification: 4x
+- Step increments: 0.5x
+- Real-time preview of magnification level
+
+### Accessibility Benefits
+- Supports users with:
+  - Low vision
+  - Visual impairments
+  - Reading difficulties
+- Provides flexible viewing options
+- Maintains full application functionality
+
+### Potential Future Enhancements
+- Persist magnification settings
+- Add keyboard shortcuts
+- Implement smoother scaling algorithms
+- Support partial screen magnification
+
 
 ## Screen Magnifier
