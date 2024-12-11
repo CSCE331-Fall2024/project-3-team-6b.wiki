@@ -30,6 +30,88 @@ addMenuItem(), updateMenuItem(), removeMenuItem() - takes in a Request req JSON 
 
 ## Employee Management
 
+### Backend Architecture
+The employee management system is built using a structured approach with three key components:
+
+#### 1. Controller: `server/src/controllers/employeeController.ts`
+Handles all database interactions for employee-related operations:
+
+**Key Functions:**
+- `getAllEmployees()`: Retrieves all employees from the database
+  - Endpoint: GET `/api/employees`
+  - Returns an array of employee objects with properties:
+    - `employee_id`
+    - `name`
+    - `salary`
+    - `position`
+
+- `addEmployee()`: Adds a new employee to the database
+  - Endpoint: PUT `/api/employees`
+  - Requires all fields: `employee_id`, `name`, `salary`, `position`
+  - Validates input to ensure all fields are present
+  - Inserts new employee record and returns the created employee
+
+- `updateEmployee()`: Updates an existing employee's information
+  - Endpoint: POST `/api/employees`
+  - Allows updating `salary` and `position`
+  - Requires `employee_id` for identification
+  - Returns the updated employee record
+
+- `deleteEmployee()`: Removes an employee from the database
+  - Endpoint: DELETE `/api/employees`
+  - Requires `employee_id`
+  - Deletes the specified employee record
+
+#### 2. Routes: `server/src/routes/employees.ts`
+Defines API endpoints for employee management:
+- `GET /`: Fetch all employees
+- `POST /`: Update employee information
+- `PUT /`: Add a new employee
+- `DELETE /`: Remove an employee
+
+#### 3. Frontend: `client/src/app/(auth)/admin/employees/page.tsx`
+Provides the user interface for managing employees:
+
+**Key Features:**
+- Fetch and display employees in a table
+- Add new employees
+- Update existing employee information
+- Remove employees
+- Modal-based interactions for CRUD operations
+
+**State Management:**
+- `Employees`: Stores the list of employees
+- `loading`: Tracks data fetching status
+- `error`: Captures any fetch errors
+- `modalAction`: Determines current modal context ('add', 'update', 'remove')
+- `selectedItem`: Tracks the currently selected employee
+
+**Interaction Flow:**
+1. `fetchEmployees()`: Loads employee data on component mount
+2. `handleAddItem()`: Opens modal for adding a new employee
+3. `handleUpdateItem()`: Opens modal for updating an existing employee
+4. `handleRemoveItem()`: Opens modal for removing an employee
+5. `handleSelectItem()`: Allows selecting/deselecting employees in the table
+6. `handleSaveItem()`: Sends CRUD operations to the backend API
+
+### Database Considerations
+- Employees stored in a `employees` table
+- Uses AWS S3 as the database backend
+- Supports basic CRUD operations
+- Normalizes employee data (lowercase names, trimmed)
+
+### Future Enhancements
+- Implement more robust input validation
+- Add search and filter capabilities
+- Create detailed employee profiles
+- Implement role-based access control
+- Add pagination for large employee lists
+
+### Security Notes
+- Ensure proper authentication for employee management routes
+- Implement input sanitization
+- Use prepared statements to prevent SQL injection
+
 
 
 
