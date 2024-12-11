@@ -108,7 +108,7 @@ Provides a custom context and provider for handling manual translations (not sol
 
 ---
 
-## High Contrast and Increase Text Size
+
 
 
 ## High Contrast and Increase Text Size
@@ -215,4 +215,3 @@ useEffect(() => {
 - Support partial screen magnification
 
 
-## Screen Magnifier
